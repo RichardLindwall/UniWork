@@ -1,0 +1,110 @@
+##IAR Ninja build file
+
+
+#Rules
+rule COMPILER_XCL
+  command = "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\common\bin\XclFileGenerator.exe" $xclcommand -f "$rspfile_name"
+  description = IAR_NEW_TOOL+++COMPILER_XCL+++$in
+  rspfile = $rspfile_name
+  rspfile_content = $flags
+
+rule INDEXER
+  command = "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\common\bin\SourceIndexer.exe" $flags
+  depfile = $out.dep
+  description = IAR_NEW_TOOL+++INDEXER+++$out
+
+rule MAKEBROWSE
+  command = "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\common\bin\makeBrowseData.exe" $flags
+  description = IAR_NEW_TOOL+++MAKEBROWSE+++$out
+
+rule PDBLINK
+  command = "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\common\bin\PbdLink.exe" $flags
+  description = IAR_NEW_TOOL+++PDBLINK+++$out
+
+
+
+#Build steps
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.xcl : COMPILER_XCL 
+  xclcommand = -source_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\DLL.c -xcl_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.xcl -macro_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\bin\iccarm.exe"
+  flags = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\DLL.c -o C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\Obj\ --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\inc\c\DLib_Config_Normal.h" -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\ -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\ -Ol --predef_macros C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.tmp
+  rspfile_name = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.xcl.rsp
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.xcl : COMPILER_XCL 
+  xclcommand = -source_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\exceptions.c -xcl_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.xcl -macro_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\bin\iccarm.exe"
+  flags = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\exceptions.c -o C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\Obj\ --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\inc\c\DLib_Config_Normal.h" -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\ -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\ -Ol --predef_macros C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.tmp
+  rspfile_name = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.xcl.rsp
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.xcl : COMPILER_XCL 
+  xclcommand = -source_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\kernel_functions.c -xcl_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.xcl -macro_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\bin\iccarm.exe"
+  flags = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\kernel_functions.c -o C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\Obj\ --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\inc\c\DLib_Config_Normal.h" -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\ -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\ -Ol --predef_macros C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.tmp
+  rspfile_name = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.xcl.rsp
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.xcl : COMPILER_XCL 
+  xclcommand = -source_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\main.c -xcl_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.xcl -macro_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\bin\iccarm.exe"
+  flags = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\main.c -o C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\Obj\ --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\inc\c\DLib_Config_Normal.h" -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\ -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\ -Ol --predef_macros C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.tmp
+  rspfile_name = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.xcl.rsp
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.xcl : COMPILER_XCL 
+  xclcommand = -source_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\Peripherals.c -xcl_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.xcl -macro_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\bin\iccarm.exe"
+  flags = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\Peripherals.c -o C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\Obj\ --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\inc\c\DLib_Config_Normal.h" -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\ -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\ -Ol --predef_macros C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.tmp
+  rspfile_name = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.xcl.rsp
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.xcl : COMPILER_XCL 
+  xclcommand = -source_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\startup_sam3x.c -xcl_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.xcl -macro_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\bin\iccarm.exe"
+  flags = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\startup_sam3x.c -o C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\Obj\ --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\inc\c\DLib_Config_Normal.h" -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\ -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\ -Ol --predef_macros C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.tmp
+  rspfile_name = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.xcl.rsp
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.xcl : COMPILER_XCL 
+  xclcommand = -source_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\system_sam3x.c -xcl_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.xcl -macro_file C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.tmp -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\bin\iccarm.exe"
+  flags = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\system_sam3x.c -o C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\Obj\ --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.1\arm\inc\c\DLib_Config_Normal.h" -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\ -I C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\ -Ol --predef_macros C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.tmp
+  rspfile_name = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.xcl.rsp
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.pbi : INDEXER C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.xcl |  $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\DLL.c
+  flags = -out=C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.pbi -f C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.xcl
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.pbi : INDEXER C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.xcl |  $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\exceptions.c
+  flags = -out=C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.pbi -f C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.xcl
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.pbi : INDEXER C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.xcl |  $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\kernel_functions.c
+  flags = -out=C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.pbi -f C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.xcl
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.pbi : INDEXER C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.xcl |  $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\main.c
+  flags = -out=C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.pbi -f C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.xcl
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.pbi : INDEXER C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.xcl |  $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\Peripherals.c
+  flags = -out=C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.pbi -f C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.xcl
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.pbi : INDEXER C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.xcl |  $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\startup_sam3x.c
+  flags = -out=C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.pbi -f C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.xcl
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.pbi : INDEXER C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.xcl |  $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\RTMK_Files\system_sam3x.c
+  flags = -out=C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.pbi -f C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.xcl
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1.pbw : MAKEBROWSE C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1.pbd
+  flags = C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1.pbd -output C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1.pbw
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part0.pbi : PDBLINK C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.pbi |  $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.pbi $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.pbi
+  flags = -M C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part0.pbi C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DLL.pbi C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\exceptions.pbi C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\kernel_functions.pbi
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part1.pbi : PDBLINK C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.pbi |  $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.pbi $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.pbi
+  flags = -M C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part1.pbi C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\main.pbi C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\Peripherals.pbi C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\startup_sam3x.pbi
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part2.pbi : PDBLINK C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.pbi
+  flags = -M C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part2.pbi C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\system_sam3x.pbi
+
+build C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1.pbd : PDBLINK C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part0.pbi |  $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part1.pbi $
+C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part2.pbi
+  flags = -M C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1.pbd C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part0.pbi C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part1.pbi C$:\Users\Richa\OneDrive\Desktop\DST2\lab1\Debug\BrowseInfo\DST2Lab1_part2.pbi
+
